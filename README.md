@@ -56,7 +56,7 @@ python3 -m http.server 8000
 
 1. Create a new HTML file in `guides/` following the existing format
 2. Add an entry to `data/guides.json` with title, category, tags, and description
-3. Run `npm run build` to update the service worker cache
+3. Run `npm run build:cache` to validate core files and increment the service worker cache version and review the generated `sw.js` change
 
 ## Contributing
 
