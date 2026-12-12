@@ -1,6 +1,6 @@
 # mulligan
 
-The Zero to Hero Survival Compendium: an offline-first PWA of HTML survival and rebuilding guides, interactive tools and JSON data, built with vanilla JS and a few Node scripts. Last commits are from 2026-02; treat it as maintenance until the owner says otherwise. Setup and background: [README](README.md).
+The Zero to Hero Survival Compendium: an offline-first PWA of HTML survival and rebuilding guides, interactive tools and JSON data, built with vanilla JS and a few Node scripts. Treat it as maintenance until the owner says otherwise. Setup and background: [README](README.md).
 
 ## Layout
 - `index.html`, `sw.js`, `manifest.json` — app shell, service worker, PWA manifest; `sw.js` is rewritten by `npm run build:cache`
@@ -16,12 +16,12 @@ Run from the repo root. CI (`.github/workflows/ci.yml`) runs `npm ci`, then thes
 - Test: `npm test`
 - Validate HTML and data: `npm run build:validate`
 - Bundle size budgets: `npm run check-sizes`
-- Service-worker cache list: `npm run build:cache` (runs `build.sh`)
+- Core shell validation and service-worker version bump: `npm run build:cache` (runs `build.sh`)
 
 Other scripts: `npm run build:js` (minify `js/` into `js/dist/`), `npm run new-guide` (scaffold a guide), `npm run dev` (static server on port 8000), `node scripts/build-search-index.js` (rebuild `data/search-index.json`).
 
 ## Rules
-- `npm run build:cache` rewrites `sw.js` in place and bumps its cache version; run it after adding, removing or renaming guides, tools or data files.
+- `npm run build:cache` validates the existing `CORE_CACHE_URLS` list and bumps `CACHE_VERSION` in `sw.js` on success. Edit the list explicitly if the core shell changes and run it after adding, removing or renaming guides, tools or data files.
 - A new guide needs both its HTML file in `guides/` and an entry in `data/guides.json`.
 - Adding a guide category touches several files that must stay in sync; follow `.skills/new-topic/new-topic/SKILL.md`.
 - Don't hand-edit `js/dist/` or `css/main.min.css`; regenerate them.
