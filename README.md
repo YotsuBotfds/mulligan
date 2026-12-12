@@ -1,6 +1,6 @@
 # Zero to Hero Survival Compendium
 
-A comprehensive offline-first Progressive Web App containing 260+ survival and civilization-rebuilding guides, interactive tools, and reference materials. Designed to work entirely without internet access once installed.
+A comprehensive offline-first Progressive Web App containing 260+ survival and civilization-rebuilding guides, interactive tools, and reference materials. The service worker saves the shell on installation. Open individual guides or save their categories while online before relying on them offline.
 
 ## Features
 
@@ -16,7 +16,7 @@ A comprehensive offline-first Progressive Web App containing 260+ survival and c
 
 1. Open `index.html` in a modern browser (Chrome, Edge, Firefox, Safari)
 2. Click the browser's "Install" or "Add to Home Screen" prompt
-3. The app will be available offline from your home screen/app drawer
+3. Open your saved guides with the network off to confirm they are available. Browser storage can be cleared by the device.
 
 ## Running Locally
 
@@ -36,7 +36,7 @@ python3 -m http.server 8000
 ├── build.sh                # Build/maintenance script
 ├── package.json            # Project metadata and scripts
 ├── css/
-│   └── main.css            # Global styles (minified)
+│   └── main.css            # Global styles loaded by the app
 ├── js/
 │   └── app.js              # Main application logic
 ├── guides/                 # 260+ HTML guide files

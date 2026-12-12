@@ -15,7 +15,7 @@
     "dev": "npx serve . -l 8000",
     "new-guide": "node scripts/new-guide.js",
     "test": "node tests/test-runner.js",
-    "test:links": "node --test scripts/local-link.test.cjs"
+    "test:links": "node --test scripts/local-link.test.cjs scripts/worker.test.cjs"
   },
   "engines": {
     "node": ">=18.0.0"
